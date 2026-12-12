@@ -2,7 +2,7 @@
   <img src="extension/public/icons/icon128.png" alt="RuleCheck for Reddit Logo" width="72" height="72" />
 </p>
 
-<h1 align="center">RuleCheck for Reddit</h1>
+<h1 align="center">Subreddit Post Analyzing and Checking (SPAC)</h1>
 
 <p align="center">
   A Chrome/Brave extension + Cloudflare Worker backend that checks Reddit posts against subreddit rules before publishing, using <strong>Gemini 3.5 Flash Lite</strong> with <strong>Groq</strong> as an automatic fallback.
