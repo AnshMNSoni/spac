@@ -1,0 +1,13 @@
+name = "spac-rule-checker-api"
+main = "src/index.ts"
+compatibility_date = "2025-02-01"
+
+[vars]
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+GROQ_MODEL = "openai/gpt-oss-20b"
+DAILY_LIMIT = "20"
+
+# Optional: bind a KV namespace for persistent rate limiting & feedback analytics
+# [[kv_namespaces]]
+# binding = "SPAC_KV"
+# id = "your-kv-namespace-id"
