@@ -28,6 +28,7 @@ To connect the extension to it:
 
 - `extension/` — Chrome / Brave Extension (Manifest V3, TypeScript + esbuild)
 - `backend/` — Cloudflare Worker API (`GET /health`, `POST /api/check`, `POST /api/feedback`)
+- `skills/reddit-rulecheck/` — Portable AI Agent Skill (`SKILL.md` + zero-dependency rule fetcher)
 
 ---
 
@@ -115,3 +116,35 @@ Edit `backend/wrangler.toml` to change:
      npm run build
      ```
   4. Reload the extension in `chrome://extensions/` or `brave://extensions/`.
+
+---
+
+## Use as an AI Agent Skill (Claude, Antigravity, Cursor, Codex, etc.)
+
+You can use **RuleCheck for Reddit** directly inside your AI coding agent or chat workflow — no browser extension or backend required.
+
+### Skill Location
+
+```text
+skills/reddit-rulecheck/
+├── SKILL.md
+└── scripts/
+    └── fetch_rules.mjs   # Zero-dependency Node.js 18+ helper
+```
+
+### Install
+
+Copy `skills/reddit-rulecheck` into your agent's skills directory:
+
+- **Claude Code (global):** `~/.claude/skills/reddit-rulecheck`
+- **Claude Code (per project):** `.claude/skills/reddit-rulecheck`
+- **Antigravity / other `SKILL.md`-compatible agents:** copy into your agent's `skills/` directory
+- **Claude.ai / ChatGPT (no shell access):** paste or upload `skills/reddit-rulecheck/SKILL.md` into Project / Custom Instructions
+
+### Example Prompts
+
+- *"Check this draft for `r/SideProject`: Title: ... Body: ..."*
+- *"Will this post get removed from `r/developersIndia`?"*
+- *"Write a rule-compliant Reddit post for `r/SomebodyMakeThis` about my idea."*
+
+When shell access is available, the agent runs `scripts/fetch_rules.mjs <subreddit>` to fetch `about/rules.json`, `about.json`, and linked `/wiki/...` rule URLs. If Reddit blocks the request, it falls back to web search or asks you to paste the sidebar rules.
